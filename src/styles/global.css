@@ -653,20 +653,23 @@ details[open] > summary.dom-summary::after { content: "－"; }
 .qc-more[open] > summary::before { content: "▾ "; }
 .qc-more summary:hover { color: var(--accent); }
 .qc-more p { margin: 0.4rem 0 0; }
-/* 2026-10-18：来源段重跑命令默认折叠（.qc-more 同款语言；0.76rem 对齐全站最小功能字号下限） */
-.rrun-fold { margin-top: 0.35rem; }
-.rrun-fold summary {
+/* 2026-10-18：来源段「重跑命令 / 口径备注」默认折叠（.qc-more 同款语言；0.76rem 对齐全站最小功能字号下限）。
+   .rrun-fold = 渲染层包裹的重跑命令代码块；.src-fold = 来源段手写「口径备注」（完整口径论证，单一 home）。
+   两者同为「供核对」入口：默认收起保读者流，展开与条目原文逐字一致，@media print 自动展开。 */
+.rrun-fold, .src-fold { margin-top: 0.35rem; }
+.rrun-fold summary, .src-fold summary {
   cursor: pointer;
   font-family: var(--sans);
   font-size: 0.76rem;
   color: var(--fg-dim);
   list-style: none;
 }
-.rrun-fold summary::-webkit-details-marker { display: none; }
-.rrun-fold summary::before { content: "▸ "; }
-.rrun-fold[open] > summary::before { content: "▾ "; }
-.rrun-fold summary:hover { color: var(--accent); }
+.rrun-fold summary::-webkit-details-marker, .src-fold summary::-webkit-details-marker { display: none; }
+.rrun-fold summary::before, .src-fold summary::before { content: "▸ "; }
+.rrun-fold[open] > summary::before, .src-fold[open] > summary::before { content: "▾ "; }
+.rrun-fold summary:hover, .src-fold summary:hover { color: var(--accent); }
 .rrun-fold pre { margin: 0.35rem 0 0; }
+.src-fold > *:first-child { margin-top: 0.35rem; }
 /* 争议小标：速览卡证据等级格 + 对照表证据格共用一套视觉 */
 .qc-flag, .ev-flag {
   display: inline-block;

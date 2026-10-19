@@ -76,7 +76,7 @@ tags: ["A股", "逃生指南", "投资大师"]
 ## 来源
 
 1.（A 级，一手）美联储 1998 年度报告（85th Annual Report, 1998），货币政策章第 24–25 页 LTCM 段。
-   URL：https://www.federalreserve.gov/boarddocs/rptcongress/annual98/ann98.pdf （curl 200，2026-10-11，1,568,414 B，329 页）
+   URL：https://www.federalreserve.gov/boarddocs/rptcongress/annual98/ann98.pdf （核对于 2026-10-11，329 页）
    逐字摘录（节选）：
    - "LTCM indicated that it sought high rates of return mostly by identifying small discrepancies in the prices of different instruments relative to historical norms and then taking highly leveraged positions in those instruments in the expectation that market prices would revert to such norms over time."
    - "LTCM was quite successful between 1995 and 1997, but the shocks hitting world financial markets in August of 1998 generated substantial losses for the firm."
@@ -84,15 +84,15 @@ tags: ["A股", "逃生指南", "投资大师"]
    - "the Federal Reserve Bank of New York contacted the major creditors and counterparties of LTCM to see if an alternative to forcing LTCM into bankruptcy could be found."
    - "an agreement by the private-sector parties to provide an additional $3 ½ billion of capital to LTCM in return for a 90 percent equity stake in the firm."
    - "Treasury Secretary Robert Rubin asked the President's Working Group on Financial Markets to study the economic and regulatory implications of the operations of firms like LTCM."
-   交叉印证：86th Annual Report, 1999（https://www.federalreserve.gov/boarddocs/rptcongress/annual99/ann99.pdf ，curl 200，第 53–54 页）同段措辞相同。
+   交叉印证：86th Annual Report, 1999（https://www.federalreserve.gov/boarddocs/rptcongress/annual99/ann99.pdf ，核对于 2026-10-11，第 53–54 页）同段措辞相同。
    重跑命令：
    ```bash
    curl -sL --compressed --max-time 180 -A "Mozilla/5.0" -o raw/frb-ann98.pdf -w "%{http_code}\n" \
      "https://www.federalreserve.gov/boarddocs/rptcongress/annual98/ann98.pdf"   # 200
    ```
-   核对于 2026-10-11（本站 curl + 逐字摘录；本条复用，核对笔记未公开）。
+   核对于 2026-10-11。
 2.（C 级，需人工核对）维基百科 "Long-Term Capital Management" 条。
-   URL：https://en.wikipedia.org/wiki/Long-Term_Capital_Management （curl 200，2026-10-11，本条复核，存 src-notes/raw/wiki-ltcm.html）
+   URL：https://en.wikipedia.org/wiki/Long-Term_Capital_Management （核对于 2026-10-11，存 src-notes/raw/wiki-ltcm.html）
    逐字摘录（节选）：
    - "At the beginning of 1998, the firm had equity of $4.7 billion and had borrowed over $124.5 billion with assets of around $129 billion, for a debt-to-equity ratio of over 25 to 1."
    - "In the first three weeks of September, LTCM's equity tumbled from $2.3 billion at the start of the month to just $400 million by September 25. With liabilities still over $100 billion, this translated to an effective leverage ratio of more than 250-to-1."
@@ -104,7 +104,7 @@ tags: ["A股", "逃生指南", "投资大师"]
    curl -skL --compressed --max-time 40 -A "Mozilla/5.0" -o raw/wiki-ltcm.html -w "%{http_code}\n" \
      "https://en.wikipedia.org/wiki/Long-Term_Capital_Management"   # 200
    ```
-   核对于 2026-10-11（本条 curl）。
+   核对于 2026-10-11。
 3.（不可达，如实标注）诺贝尔奖官网 1997 年经济学奖页：本环境多次 curl 均 404（2026-10-11 实测），「1997 年诺奖（默顿、西尔斯）」采用来源 2 的维基转引（C 级）；若官网可达应升级为一手源并就地更新本节。
 
 ## 备注

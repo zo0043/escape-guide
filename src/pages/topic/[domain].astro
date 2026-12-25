@@ -85,7 +85,7 @@ const domains = [...new Set(entries.map((e) => e.data.chapter))].sort((a, b) => 
 const nA = items.filter((e) => e.data.evidence === 'A').length;
 ---
 
-<Base title={`${name} · 域`} description={ESSENCE[num]}>
+<Base title={`${name} · 域`} description={ESSENCE[num]} ogImage={`og/domain-${num}.png`}>
   <section class="topic-head">
     <p class="entry-crumb">第 {num} 域 · {items.length} 条 · A 级证据 {nA} 条</p>
     <h1 class="hero-title">{name}</h1>

@@ -1416,6 +1416,7 @@ html { scroll-behavior: smooth; }
    K1 · 白底打印变体（Kami 白底打印规范）：画布纯白 #fff；正文墨/卡面/暖底/强调保留
    （全套浅色令牌在 print 内重申，避免暗色系统下打印出暗色值）。 */
 @media print {
+  @page { margin: 12mm 14mm; }
   :root {
     --bg: #ffffff;
     --bg-soft: #efece2;
@@ -1435,9 +1436,11 @@ html { scroll-behavior: smooth; }
   /* P2-A5（02-P-21）：quick-cards 从隐藏清单移出——4 个速览事实（证据等级/适用时机/关键数字/最大风险）
      恰是打印场景价值最高的内容；强制 2×2（打印宽度下原 4 列会挤）。 */
   .site-header, .site-footer, .section-chips, .backlinks, .concl-bar, .path-chips,
-  .entry-nav, .read-progress, .topic-nav, .skip-link, .alias-chip, .nav-drop-menu { display: none !important; }
-  body { background: #fff; color: var(--fg); }
-  .quick-cards { grid-template-columns: repeat(2, 1fr); }
+  .entry-nav, .read-progress, .topic-nav, .skip-link, .alias-chip, .nav-drop-menu,
+  .hero-cta, .row-anchor, .rescue-head .chip { display: none !important; }
+  body { background: #fff; color: var(--fg); font-size: 10.5pt; line-height: 1.48; }
+  .wrap { max-width: 100%; padding: 0; }
+  .quick-cards { grid-template-columns: repeat(2, 1fr); gap: 0.6rem; }
   .entry-body a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.75em; color: var(--fg-dim); }
   /* 2026-10-17 审计 P2：打印白页上 shiki 代码块改浅底深字（原 github-dark 深底浅字违和） */
   .astro-code, .astro-code span { color: #24292e !important; background-color: #ffffff !important; }
@@ -1448,7 +1451,9 @@ html { scroll-behavior: smooth; }
   details > :not(summary) { display: block !important; }
   details > li:not(summary) { display: list-item !important; }
   details > table:not(summary) { display: table !important; }
-  .mod, .section { break-inside: avoid; }
+  thead { display: table-header-group; }
+  tr, .quick-card, .rescue-box, .calm-step, .cl-item { break-inside: avoid; }
+  .compare th, .compare td { padding: 0.42rem 0.55rem; font-size: 9.5pt; }
 }
 
 /* ────────────────────────────────────────────────────────────────────────────────
@@ -1493,4 +1498,144 @@ html { scroll-behavior: smooth; }
   padding-left: 0.8rem;
   font-size: 0.8rem;
   color: var(--fg-dim);
+}
+
+/* ── 2026-12-25 长期运营升级：无障碍 sr-only / 决策急救表 / 变更日志 / 剧震冷静页 ── */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.rescue-box {
+  margin-top: 2rem;
+  padding: 1.35rem 1.4rem;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  border-top: 3px solid var(--accent);
+  border-radius: 4px;
+}
+.rescue-head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+.rescue-title {
+  margin: 0.2rem 0 0;
+  font-size: 1.18rem;
+  font-weight: 500;
+  color: var(--fg);
+}
+.rescue-table caption {
+  text-align: left;
+  font-size: 0.8rem;
+  color: var(--fg-dim);
+  margin-bottom: 0.5rem;
+}
+
+.cl-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 1.4rem;
+}
+.cl-item {
+  padding: 1.25rem 1.4rem;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-left: 3px solid var(--accent);
+  border-radius: 4px;
+}
+.cl-head {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  margin-bottom: 0.45rem;
+}
+.cl-date {
+  font-size: 0.84rem;
+  color: var(--accent);
+  font-variant-numeric: tabular-nums;
+}
+.cl-tag {
+  font-size: 0.74rem;
+  padding: 0.1rem 0.5rem;
+  background: var(--accent-soft);
+  color: var(--fg);
+  border-radius: 3px;
+}
+.cl-title {
+  margin: 0 0 0.65rem;
+  font-size: 1.12rem;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.cl-points {
+  margin: 0;
+  padding-left: 1.2rem;
+  line-height: 1.6;
+  color: var(--fg);
+}
+.cl-points li { margin: 0.35rem 0; }
+
+.calm-banner {
+  padding: 1.15rem 1.35rem;
+  background: var(--bg-card);
+  border: 1px solid var(--rule-strong);
+  border-left: 4px solid var(--accent);
+  border-radius: 4px;
+  margin-top: 1.25rem;
+  line-height: 1.6;
+}
+.calm-steps {
+  list-style: none;
+  margin: 1.5rem 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+}
+.calm-step {
+  padding: 1.2rem 1.25rem;
+  background: var(--bg-card);
+  border: 1px solid var(--rule);
+  border-radius: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+.calm-num {
+  font-size: 0.78rem;
+  color: var(--accent);
+  letter-spacing: 0.04em;
+}
+.calm-step h2 {
+  margin: 0;
+  font-size: 1.06rem;
+  font-weight: 500;
+  line-height: 1.4;
+}
+.calm-step p {
+  margin: 0;
+  font-size: 0.9rem;
+  line-height: 1.55;
+  color: var(--fg-dim);
+}
+.calm-links {
+  margin-top: auto;
+  padding-top: 0.6rem;
+  border-top: 1px dashed var(--rule);
+  font-size: 0.84rem;
+  line-height: 1.6;
 }

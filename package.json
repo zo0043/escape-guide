@@ -10,6 +10,8 @@
     "check:canary": "node scripts/check-content.mjs --canary",
     "check:compare": "node scripts/check-compare.mjs",
     "check:font": "node scripts/check-font-coverage.mjs",
+    "check:links": "node scripts/check-links.mjs",
+    "gen:og": "node scripts/gen-og.mjs",
     "subset:font": "node scripts/subset-font.mjs",
     "build": "npm run check && npm run check:font && astro build",
     "build:soft": "astro build",

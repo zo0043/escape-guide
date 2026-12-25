@@ -64,7 +64,7 @@ const nDirect = entries.filter((e) => {
 }).length;
 ---
 
-<Base anchors>
+<Base anchors ogImage="og/home.png">
   <section class="hero">
     <p class="hero-kicker">A 股散户逃生指南</p>
     <h1 class="hero-title">先别亏钱，<br />再谈赚钱。</h1>
@@ -75,8 +75,10 @@ const nDirect = entries.filter((e) => {
     </p>
     <div class="hero-cta">
       <a class="cta cta-primary" href="#start">从哪开始 →</a>
+      <a class="cta" href="#rescue">30 秒决策急救</a>
+      <a class="cta" href={`${B}compare/triggers/`}>冲动触发索引</a>
+      <a class="cta" href={`${B}calm/`}>市场剧震冷静页</a>
       <a class="cta" href="#domains">六域地图</a>
-      <a class="cta" href={`${B}about/#来源规则`}>来源规则（完整版）</a>
     </div>
 
     <div class="stat-wall">
@@ -174,6 +176,68 @@ const nDirect = entries.filter((e) => {
           </div>
         ))
       }
+    </div>
+
+    <div class="rescue-box" id="rescue">
+      <div class="rescue-head">
+        <div>
+          <p class="section-label">DECISION RESCUE · 30 秒直达</p>
+          <h3 class="rescue-title">该不该摊平 / 砍仓？一页收口判断</h3>
+        </div>
+        <a class="chip" href={`${B}compare/triggers/`}>完整 10 条冲动触发索引 →</a>
+      </div>
+      <div class="table-scroll">
+        <table class="compare rescue-table">
+          <caption>被套或冲动下单前 30 秒决策收口表</caption>
+          <thead>
+            <tr>
+              <th scope="col">你此刻的状态</th>
+              <th scope="col">先做的唯一动作</th>
+              <th scope="col">直达条目</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" class="row-head" data-label="你此刻的状态">想加仓拉低成本（摊平）</th>
+              <td data-label="先做的唯一动作">先问「如果今天空仓，我还会买它吗」；答「不会」就禁止加仓</td>
+              <td data-label="直达条目">
+                <a href={byTitle('别摊平亏损')}>别摊平亏损</a> ·
+                <a href={byTitle('如果今天空仓，你还会买现在的持仓吗')}>空仓检验</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="row-head" data-label="你此刻的状态">跌破预设底线，或当初根本没写</th>
+              <td data-label="先做的唯一动作">立刻书面补写退出条件；已触线就按规则减仓或砍仓，不靠等反弹</td>
+              <td data-label="直达条目">
+                <a href={byTitle('利弗莫尔：错了就砍，永远不摊平输家')}>错了就砍</a> ·
+                <a href={byTitle('买入之前先写下「错了怎么办」')}>写下错了怎么办</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="row-head" data-label="你此刻的状态">浮亏很大，觉得「拿死总会回来」</th>
+              <td data-label="先做的唯一动作">先算清回本所需涨幅，确认没有动用保命钱或杠杆资金</td>
+              <td data-label="直达条目">
+                <a href={byTitle('一笔数学：亏一半要赚一倍才回本')}>一笔数学</a> ·
+                <a href={byTitle('先分清三种钱：保命钱、闲钱、搏钱')}>分清三种钱</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="row-head" data-label="你此刻的状态">任何买入 / 加仓 / 砍仓下单前</th>
+              <td data-label="先做的唯一动作">强制回答五问；只要有一问答不出数字，立刻取消本次下单</td>
+              <td data-label="直达条目">
+                <a href={byTitle('事前检查清单:下单前强制回答五问')}>事前检查清单（五问）</a>
+              </td>
+            </tr>
+            <tr>
+              <th scope="row" class="row-head" data-label="你此刻的状态">大盘暴跌、满屏恐慌消息</th>
+              <td data-label="先做的唯一动作">关闭分时与群聊，不追任何实时股评，先走 30 秒冷静清单</td>
+              <td data-label="直达条目">
+                <a href={`${B}calm/`}>市场剧震进行中（冷静引导页）</a>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
     </div>
   </section>
 

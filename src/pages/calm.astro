@@ -1,0 +1,94 @@
+---
+import { getCollection } from 'astro:content';
+import Base from '../layouts/Base.astro';
+import { makeEntryIndex } from '../lib/entries.mjs';
+import { normalizeKey } from '../lib/slug.mjs';
+
+const B = import.meta.env.BASE_URL;
+const entries = await getCollection('escape');
+const entryIndex = makeEntryIndex(entries);
+const byTitle = (title: string) => {
+  const hit = entryIndex.get(normalizeKey(title));
+  if (!hit) throw new Error(`冷静页引用了不存在的条目标题：${title}`);
+  return `${B}${hit.id}/`;
+};
+---
+
+<Base
+  title="市场剧震进行中 · 30 秒冷静页"
+  description="市场大跌或剧烈波动时的 30 秒冷静动作清单：不预测底部、不实时评，先把本金与决策质量保住。"
+  ogImage="og/calm.png"
+>
+  <section class="topic-head">
+    <p class="entry-crumb">事件响应预案 · 零预测 · 30 秒直达动作</p>
+    <h1 class="hero-title">市场剧震进行中：先停手，再看数字</h1>
+    <p class="topic-essence">
+      当屏幕一片绿、群聊刷屏、热搜全是「崩盘」或「史诗级大底」时，最危险的不是市场本身，而是你在 60 秒内做出的情绪化下单。
+    </p>
+    <div class="calm-banner">
+      <strong>本站立场声明（不实时评）</strong>：本站不是实时媒体，剧震期间<strong>不发实时行情点评、不喊抄底、不喊清仓</strong>。历史级事件只在尘埃落定、一手官方数据可复算后，才按「八问灾难档案」规格入库。此刻请只做下面四件事。
+    </div>
+  </section>
+
+  <section class="section">
+    <p class="section-label">30-SECOND CHECKLIST</p>
+    <h2 class="section-title">此刻按顺序做这四步</h2>
+    <ol class="calm-steps">
+      <li class="calm-step">
+        <span class="calm-num">STEP 01 · 切断噪音</span>
+        <h2>关掉分时图与群聊 10 分钟</h2>
+        <p>压力之下人脑会退回到直觉与羊群反应。先离开报价闪烁，把想做的动作写在纸上，至少等一个交易日再复核。</p>
+        <div class="calm-links">
+          <a href={byTitle('情绪与决策:压力之下人退回习惯')}>情绪与决策</a> ·
+          <a href={byTitle('戒断机制:想买先写下来等一天')}>戒断机制（等一天）</a>
+        </div>
+      </li>
+
+      <li class="calm-step">
+        <span class="calm-num">STEP 02 · 保命底线</span>
+        <h2>立刻核对钱的性质与杠杆</h2>
+        <p>如果里面混进了生活费、房贷或借来的钱，优先退出保命钱与杠杆——杠杆在下跌中会触发强制卖出，让你失去等恢复的资格。</p>
+        <div class="calm-links">
+          <a href={byTitle('先分清三种钱：保命钱、闲钱、搏钱')}>分清三种钱</a> ·
+          <a href={byTitle('别用杠杆工具')}>别用杠杆工具</a> ·
+          <a href={byTitle('别借钱炒股')}>别借钱炒股</a>
+        </div>
+      </li>
+
+      <li class="calm-step">
+        <span class="calm-num">STEP 03 · 拒绝摊平</span>
+        <h2>用「空仓检验」替代补仓冲动</h2>
+        <p>不要因为「跌多了」或「想摊低成本」就加仓。问自己：如果今天手上全是现金，我还会以现价买这只标的吗？</p>
+        <div class="calm-links">
+          <a href={byTitle('别摊平亏损')}>别摊平亏损</a> ·
+          <a href={byTitle('如果今天空仓，你还会买现在的持仓吗')}>空仓检验</a> ·
+          <a href={byTitle('利弗莫尔：错了就砍，永远不摊平输家')}>错了就砍</a>
+        </div>
+      </li>
+
+      <li class="calm-step">
+        <span class="calm-num">STEP 04 · 下单闸门</span>
+        <h2>任何买卖前强制过五问</h2>
+        <p>无论是想抄底还是想割肉，下单前必须书面答完五问；只要有一问答不出具体数字，立刻取消本次下单。</p>
+        <div class="calm-links">
+          <a href={byTitle('事前检查清单:下单前强制回答五问')}>事前检查清单（五问）</a> ·
+          <a href={`${B}compare/triggers/`}>10 条冲动触发索引</a>
+        </div>
+      </li>
+    </ol>
+  </section>
+
+  <section class="section">
+    <p class="section-label">HISTORICAL REFERENCE</p>
+    <h2 class="section-title">历史参照（只供复算，不预测本次）</h2>
+    <p class="section-intro">
+      历史上大跌从来不是「跌一天就见底」，也不是「跌了就永远回不来」。真正决定痛多久的，是杠杆出清速度与恢复时间：
+    </p>
+    <nav class="topic-nav" aria-label="历史档案入口">
+      <a class="chip" href={`${B}compare/crashes/`}>18 场全球股灾数字对照表</a>
+      <a class="chip" href={byTitle('泡沫的共同结构：五次崩盘里的同一套剧本')}>泡沫的共同结构</a>
+      <a class="chip" href={byTitle('一笔数学：亏一半要赚一倍才回本')}>一笔数学（回本表）</a>
+      <a class="chip" href={`${B}#rescue`}>返回首页 30 秒急救表</a>
+    </nav>
+  </section>
+</Base>

@@ -1,0 +1,47 @@
+name: 内容勘误与核对反馈
+description: 报告条目中的数字错误、链接失效、规则变更或逻辑漏洞
+title: "[勘误] "
+labels: ["errata"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        感谢指出问题。本站核心承诺是「每个数字可复算、打不开的链接等于没有来源」。
+        为方便核对落库，请尽量提供**一手出处**（官方公告、监管原文、年鉴或原始数据链接），不接受二手自媒体转述。
+  - type: input
+    id: entry
+    attributes:
+      label: 涉及条目或页面
+      description: 条目标题、页面路径或 URL（例如：《2008全球金融危机：雷曼那一夜》或 /compare/crashes/）
+      placeholder: "条目标题或 URL"
+    validations:
+      required: true
+  - type: dropdown
+    id: kind
+    attributes:
+      label: 问题类型
+      options:
+        - 数字计算或口径错误
+        - 规则与制度已修订（过期）
+        - 来源链接失效或404
+        - 存在反方证据（应标 disputed）
+        - 排版、错别字或双链异常
+        - 其他
+    validations:
+      required: true
+  - type: textarea
+    id: detail
+    attributes:
+      label: 具体位置与问题描述
+      description: 请说明位于哪一节（如「怎么做-算例」「收益」「来源」），原文写了什么、实际应是什么。
+      placeholder: "例如：收益节写……，实际按 2025 年修订后的规则应为……"
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 一手出处或复算过程
+      description: 请贴出官方 URL、文件编号、论文引用或完整手算步骤。
+      placeholder: "https://..."
+    validations:
+      required: false

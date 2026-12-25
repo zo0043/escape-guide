@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import changelog from '../data/changelog.json';
+
+const B = import.meta.env.BASE_URL;
+const ISSUE_URL = 'https://github.com/zo0043/escape-guide/issues/new?template=errata.yml';
+---
+
+<Base
+  title="变更日志"
+  description="A股散户逃生指南的实质更新记录：新条目、数字勘误、规则复核与体验升级。"
+  ogImage="og/changelog.png"
+>
+  <section class="topic-head">
+    <p class="entry-crumb">活站记录 · 共 {changelog.entries.length} 次实质里程碑</p>
+    <h1 class="hero-title">变更日志</h1>
+    <p class="topic-essence">{changelog.policy}</p>
+    <p class="topic-coord">
+      发现数字错误、规则过期或死链？请走
+      <a href={ISSUE_URL} target="_blank" rel="noopener noreferrer">GitHub Issues 勘误模板</a>，
+      核实后统一落库并记入本页。
+    </p>
+  </section>
+
+  <section class="section">
+    <ol class="cl-list">
+      {
+        changelog.entries.map((item) => (
+          <li class="cl-item" id={item.date}>
+            <div class="cl-head">
+              <time class="cl-date" datetime={item.date}>{item.date}</time>
+              <span class="cl-tag">{item.tag}</span>
+            </div>
+            <h2 class="cl-title">{item.title}</h2>
+            <ul class="cl-points">
+              {item.items.map((line) => <li>{line}</li>)}
+            </ul>
+          </li>
+        ))
+      }
+    </ol>
+  </section>
+
+  <nav class="topic-nav" aria-label="相关页面">
+    <a class="chip" href={B}>← 返回首页</a>
+    <a class="chip" href={`${B}about/`}>关于本站与来源规则</a>
+    <a class="chip" href={`${B}calm/`}>市场剧震冷静引导</a>
+    <a class="chip" href={`${B}rss.xml`}>RSS 订阅</a>
+  </nav>
+</Base>

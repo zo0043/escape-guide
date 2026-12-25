@@ -99,7 +99,13 @@
 //      生效面：当前仅 15 条灾难档案声明（逐条清单见 2026-10-18 交付日志）；
 //      未声明（undefined）不检查——与 keyFigure 同款「不声明不机检」。
 //
-// 规则编号：本文件按 1–24 连续编号，每条对应「条目格式」页（src/content/pages/about.md）
+// v9 扩充（2026-12-25，保活机制 P1-10 —— 04 规则与制度时效到期预警）：
+//  25. 「04 规则与制度」条目的 checked 距今超过 365 天发出到期复核警告（warning，不阻断构建）：
+//      规则类条目（退市、税率、12386、涨跌幅、仲裁等）随监管修订变化最快，3 年最大风险是
+//      静默劣化。超过 365 天不阻断离线构建，但每次 npm run check / build 都会持续亮黄灯提醒
+//      核对一手官方最新条文并更新 checked 日期。判定抽成纯函数 rule04StaleDays，--canary 双向自证。
+//
+// 规则编号：本文件按 1–25 连续编号，每条对应「条目格式」页（src/content/pages/about.md）
 // 「条目格式」节的一行；改这里必须同步改那里（E1「体例合同对齐」，两者不一致时以本文件为准）。
 //
 // 用法：node scripts/check-content.mjs [--canary] [--only <文件名特征串>]
@@ -261,6 +267,18 @@ const crashKeyNumberViolations = (crash, keyNumber) => {
   return out;
 };
 
+// 25. v9（保活机制 P1-10）：04 规则与制度 checked 超过 365 天到期预警（纯函数，--canary 自证用）。
+//     返回超出天数（整数 > 365 表示需复核；null 表示非 04 域或未到期或日期无法解析）。
+const RULE04_MAX_AGE_DAYS = 365;
+const rule04StaleDays = (chapter, checkedVal, now = new Date()) => {
+  if (chapter !== '04 规则与制度' || !checkedVal) return null;
+  const s = checkedVal instanceof Date ? checkedVal.toISOString().slice(0, 10) : String(checkedVal).trim();
+  const ts = Date.parse(s);
+  if (Number.isNaN(ts)) return null;
+  const days = Math.floor((now.getTime() - ts) / 86400000);
+  return days > RULE04_MAX_AGE_DAYS ? days : null;
+};
+
 // v7（D6）：规则 4「说人话禁数字」的中文数字支——精确中文数字三类（见文件头 v7 注释）：
 // ① 百分之X / 千分之X / 万分之X（2026-10-16 终验 P2-1 后三者同支）  ② 中文小数 X点Y（前导位含十，如「十点五」）
 //  ③ 百/千/万/亿级数量（需前导数字；「沪深三百」是指数名不是数量，排除）。
@@ -347,6 +365,17 @@ for (const e of entries) {
   // 24. v8：crash 数字回源 keyNumber（声明时五个数字字段逐字子串断言，见文件头 v8 注释）。
   //      recover 不机检（长句）。未声明 crash 不检查——与 keyFigure 同款「不声明不机检」。
   for (const msg of crashKeyNumberViolations(d.crash, d.keyNumber)) fail(f, msg);
+
+  // 25. v9：04 规则与制度 checked 超过 365 天到期预警（warning，不阻断构建）。
+  {
+    const staleDays = rule04StaleDays(d.chapter, d.checked);
+    if (staleDays !== null) {
+      warn(
+        f,
+        `「04 规则与制度」条目已距上次核对（${String(d.checked).slice(0, 10)}）${staleDays} 天（>365 天），请核对官方最新条文并更新 checked 日期`,
+      );
+    }
+  }
 
   // ---- 正文小节 ----
   const sections = splitSections(e.body);
@@ -676,6 +705,17 @@ if (CANARY) {
   const r24GoodCrash = { peak: { v: '381.17', d: '1929-09-03' }, drop: '−89.19%', bottom: { v: '41.22', d: '1932-07-08' }, recover: '回到前高 1954-11-23(约 25.2 年)' };
   if (crashKeyNumberViolations(r24GoodCrash, r24KeyNumber).length !== 0) {
     fail('__canary__', '规则 24 判定函数误伤：合规串被判红');
+  }
+  // v9 自证：规则 25（04 规则与制度 checked > 365 天预警）双向自证。
+  const r25Now = new Date('2027-11-01T00:00:00Z');
+  if (rule04StaleDays('04 规则与制度', '2026-10-08', r25Now) === null) {
+    fail('__canary__', '规则 25（04 域超 365 天预警）判定函数失效：超期反例未被检出——断言是空的');
+  }
+  if (rule04StaleDays('04 规则与制度', '2027-06-01', r25Now) !== null) {
+    fail('__canary__', '规则 25 判定函数误伤：未到期 04 域条目被误报');
+  }
+  if (rule04StaleDays('01 市场与周期', '2024-01-01', r25Now) !== null) {
+    fail('__canary__', '规则 25 判定函数误伤：非 04 域条目被误报');
   }
 }
 

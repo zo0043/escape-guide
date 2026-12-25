@@ -44,7 +44,7 @@ const TABLE_DOMAIN: Record<string, string> = {
 const domainNum = TABLE_DOMAIN[t.slug];
 ---
 
-<Base title={`${t.title} · 对照表`} description={t.lede}>
+<Base title={`${t.title} · 对照表`} description={t.lede} ogImage={`og/compare-${t.slug}.png`}>
   <section class="topic-head">
     <p class="entry-crumb">对照表 · {t.rows.length} 行 · 每行可回源到条目</p>
     <h1 class="hero-title">{t.title}</h1>
@@ -54,10 +54,11 @@ const domainNum = TABLE_DOMAIN[t.slug];
   <section class="section">
     <div class="table-scroll">
       <table class="compare">
+        <caption class="sr-only">{t.title}</caption>
         <thead>
           <tr>
-            {t.cols.map((c: string) => <th>{c}</th>)}
-            <th class="col-ev">证据</th>
+            {t.cols.map((c: string) => <th scope="col">{c}</th>)}
+            <th scope="col" class="col-ev">证据</th>
           </tr>
         </thead>
         <tbody>

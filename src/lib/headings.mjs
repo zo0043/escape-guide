@@ -338,8 +338,8 @@ export default function entryHeadings() {
       });
     }
 
-    // 3. 表格卡片化（≥5 列）：挂 table-cards 类 + 每格 data-label。
-    //    列名取自 thead 第一行；2–4 列事实表保持现状（E5：折行可接受）。
+    // 3. 表格可访问性（全部表补 th scope="col" + 缺省 sr-only caption）与卡片化（≥5 列）：
+    //    列名取自 thead 第一行；2–4 列事实表保持视觉现状（E5：折行可接受），但补齐无障碍语义。
     visit(tree, 'element', (node) => {
       if (node.tagName !== 'table') return;
       const thead = (node.children ?? []).find((c) => c.type === 'element' && c.tagName === 'thead');
@@ -347,8 +347,22 @@ export default function entryHeadings() {
       const headCells = (headRow?.children ?? []).filter(
         (c) => c.type === 'element' && (c.tagName === 'th' || c.tagName === 'td'),
       );
+      const labels = headCells.map((c) => textOf(c).trim()).filter(Boolean);
+      for (const c of headCells) {
+        if (c.tagName === 'th' && !c.properties?.scope) {
+          c.properties = { ...(c.properties ?? {}), scope: 'col' };
+        }
+      }
+      const hasCaption = (node.children ?? []).some((c) => c.type === 'element' && c.tagName === 'caption');
+      if (!hasCaption && labels.length > 0) {
+        node.children.unshift({
+          type: 'element',
+          tagName: 'caption',
+          properties: { className: ['sr-only'] },
+          children: [{ type: 'text', value: `数据表：${labels.slice(0, 6).join(' / ')}` }],
+        });
+      }
       if (headCells.length < 5) return;
-      const labels = headCells.map((c) => textOf(c).trim());
       const cls = [...(Array.isArray(node.properties?.class) ? node.properties.class : node.properties?.class ? [node.properties.class] : []), 'table-cards'];
       node.properties = { ...(node.properties ?? {}), class: cls };
       const tbody = (node.children ?? []).find((c) => c.type === 'element' && c.tagName === 'tbody');

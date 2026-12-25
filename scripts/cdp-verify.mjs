@@ -3,9 +3,22 @@
 // 起 headless chromium，对 astro preview 的本地服务做 computed style 断言。
 // 用法：node scripts/cdp-verify.mjs  （需已 npm run preview，端口 4321）
 import { spawn } from 'node:child_process';
+import { existsSync } from 'node:fs';
 import { setTimeout as sleep } from 'node:timers/promises';
 
-const CHROME = '/home/ubuntu/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome';
+const CHROME_CANDIDATES = [
+  process.env.CHROME_PATH,
+  '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome',
+  '/Applications/Chromium.app/Contents/MacOS/Chromium',
+  '/home/ubuntu/.cache/ms-playwright/chromium-1234/chrome-linux64/chrome',
+  '/usr/bin/chromium',
+  '/usr/bin/google-chrome',
+].filter(Boolean);
+const CHROME = CHROME_CANDIDATES.find((p) => existsSync(p));
+if (!CHROME) {
+  console.error('✗ 未找到可用 Chrome/Chromium，请通过 CHROME_PATH 环境变量指定路径');
+  process.exit(1);
+}
 const PORT = 9333;
 const BASE = 'http://127.0.0.1:4321/escape-guide';
 
@@ -136,6 +149,31 @@ try {
       progressDisplay: (() => { const p = document.querySelector('.read-progress'); return p && getComputedStyle(p).display; })(),
     };
   })()`);
+  await send('Emulation.setEmulatedMedia', { media: 'screen' });
+
+  // ── 移动端视口（390×844）零横向溢出与新增页面检查 ────────────────────
+  await send('Emulation.setDeviceMetricsOverride', {
+    width: 390,
+    height: 844,
+    deviceScaleFactor: 2,
+    mobile: true,
+  });
+  results.mobile = {};
+  for (const [key, path] of [
+    ['home', '/'],
+    ['changelog', '/changelog/'],
+    ['calm', '/calm/'],
+    ['triggers', '/compare/triggers/'],
+  ]) {
+    await nav(`${BASE}${path}`);
+    results.mobile[key] = await evalJs(`(() => ({
+      title: document.title,
+      scripts: document.querySelectorAll('script').length,
+      scrollWidth: document.documentElement.scrollWidth,
+      innerWidth: window.innerWidth,
+      overflowX: document.documentElement.scrollWidth > window.innerWidth,
+    }))()`);
+  }
 
   console.log(JSON.stringify(results, null, 2));
   ws.close();

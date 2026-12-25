@@ -1,5 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
+import { existsSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import Base from '../layouts/Base.astro';
 import { computeBacklinksFrom, makeEntryIndex, normalizeCollection } from '../lib/entries.mjs';
 import { extractToc, extractWhenSentence, countCjk, TOC_MIN_CJK, extractCrashTimeline, inlineMdLite } from '../lib/headings.mjs';
@@ -194,9 +196,14 @@ const domainNext =
   domainIdx >= 0 && domainIdx < domainOrder.length - 1
     ? domainOrder[domainIdx + 1]
     : null;
+
+// 构建期静态 OG 卡片：存在条目专属卡（public/og/entry-<slug>.png）则用专属卡，否则回落到所属域卡。
+const entryOgRel = `og/entry-${entry.id}.png`;
+const entryOgPath = fileURLToPath(new URL(`../../public/${entryOgRel}`, import.meta.url));
+const ogImage = existsSync(entryOgPath) ? entryOgRel : `og/domain-${domainNum}.png`;
 ---
 
-<Base title={d.title} description={d.description}>
+<Base title={d.title} description={d.description} ogImage={ogImage}>
   <!-- 2026-10-17 审计 P1-5：:has 降级——老 Safari<16.4/Firefox<121 上 article:has(.concl-bar) 不生效时，内联变量兜底（concl-bar 在本模板无条件渲染，恒真） -->
   <article style="--concl-h: 2.2rem">
     <!-- U-6（P2-C4）：纯 CSS 阅读进度条——animation-timeline: scroll() 驱动（现代 Chrome/Edge

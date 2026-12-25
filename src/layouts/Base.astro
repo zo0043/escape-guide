@@ -10,9 +10,11 @@ interface Props {
   anchors?: boolean;
   /** 仅 404 页传：robots 输出 noindex,nofollow，且不输出自引用 canonical（P1-16a，03-T4） */
   noindex?: boolean;
+  /** 静态分享卡片相对路径（相对 Astro.site，默认 og-image.png） */
+  ogImage?: string;
 }
 
-const { title, description, anchors, noindex } = Astro.props;
+const { title, description, anchors, noindex, ogImage = 'og-image.png' } = Astro.props;
 const siteTitle = 'A股散户逃生指南';
 // 本站部署在主站域名的子路径下（/escape-guide/），所有内部链接必须带上前缀。
 // Astro 不会自动改写硬编码的 href，漏一个就是 404——所以统一走 BASE。
@@ -40,6 +42,8 @@ const path = Astro.url.pathname;
 const isHome = path === B;
 const isAliases = path === `${B}aliases/`;
 const isAbout = path === `${B}about/`;
+const isChangelog = path === `${B}changelog/`;
+const isCalm = path === `${B}calm/`;
 const curDomain = navDomains.find((d) => path === `${B}topic/${d.num}/`)?.num ?? '';
 const curTable = navTables.find((x) => path === `${B}compare/${x.slug}/`)?.slug ?? '';
 
@@ -57,6 +61,10 @@ const themeDark = '#211e19';
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'none'; object-src 'none'; base-uri 'self'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; font-src 'self';"
+    />
     <!-- K1：TsangerJinKai02 子集字体本地预载（public/fonts/，≈0.52MB，零外部资源） -->
     <link rel="preload" as="font" type="font/woff2" crossorigin href={`${B}fonts/tscjk-500.woff2`} />
     <title>{pageTitle}</title>
@@ -82,7 +90,7 @@ const themeDark = '#211e19';
     <meta property="og:description" content={desc} />
     <meta property="og:type" content="website" />
     <meta property="og:url" content={Astro.url.href} />
-    <meta property="og:image" content={new URL('og-image.png', Astro.site).href} />
+    <meta property="og:image" content={new URL(ogImage, Astro.site).href} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -129,6 +137,9 @@ const themeDark = '#211e19';
                       {x.title}
                     </a>
                   ))}
+                  <a href={`${B}calm/`} aria-current={isCalm ? 'page' : undefined}>
+                    市场剧震进行中（30 秒冷静页）
+                  </a>
                 </div>
               </div>
             </div>
@@ -152,6 +163,9 @@ const themeDark = '#211e19';
       <div class="wrap">
         <p class="footer-line">
           <span aria-hidden="true">🧭</span> 先别亏钱。主站：<a href="https://blog.zero43.top/">blog.zero43.top</a> ·
+          <a href={`${B}changelog/`} aria-current={isChangelog ? 'page' : undefined}>变更日志</a> ·
+          <a href="https://github.com/zo0043/escape-guide/issues/new?template=errata.yml" target="_blank" rel="noopener noreferrer">勘误反馈</a> ·
+          <a href={`${B}calm/`} aria-current={isCalm ? 'page' : undefined}>剧震冷静页</a> ·
           <a href={`${B}rss.xml`}>RSS 订阅</a> · <a href={`${B}aliases/`}>别名索引</a>
         </p>
         <p class="footer-fine">
